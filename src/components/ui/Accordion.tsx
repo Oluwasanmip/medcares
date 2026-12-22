@@ -21,7 +21,7 @@ export function Accordion({ items, defaultOpen }: { items: AccordionItem[]; defa
                 onClick={() => setOpen(isOpen ? null : it.id)}
                 className="flex min-h-14 w-full items-center justify-between gap-4 px-5 py-4 text-left font-semibold text-fg"
               >
-                <span>{it.title}</span>
+                <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">{it.title}</span>
                 <ChevronDown size={20} aria-hidden="true" className={`shrink-0 text-accent-text transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`} />
               </button>
             </h3>

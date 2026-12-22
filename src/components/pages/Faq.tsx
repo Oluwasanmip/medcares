@@ -25,7 +25,7 @@ function Assistant() {
     <section aria-labelledby="asst-h" className="rounded-3xl border border-line bg-surface-raised p-5 shadow-soft sm:p-7">
       <h2 id="asst-h" className="t-h3 flex items-center gap-2"><Bot size={20} className="text-accent-text" aria-hidden="true" /> Guided FAQ assistant</h2>
       <p className="t-caption mt-1 text-muted">Answers questions about this website only, using the FAQ. It cannot diagnose, advise on treatment or replace a healthcare professional.</p>
-      <div className="mt-4 flex flex-wrap gap-2">{["How do appointments work?", "What should I bring?", "How do I check my HMO cover?", "How do I find the clinic location?"].map((s) => <button key={s} type="button" onClick={() => ask(s)} className="t-caption min-h-10 rounded-full border-2 border-line-strong px-3 font-semibold hover:bg-accent-soft">{s}</button>)}</div>
+      <div className="mt-4 flex flex-wrap gap-2">{["How do appointments work?", "What should I bring?", "How do I check my HMO cover?", "How do I find the clinic location?"].map((s) => <button key={s} type="button" onClick={() => ask(s)} className="faq-suggestion t-caption min-h-10 rounded-full border-2 border-line-strong px-3 font-semibold hover:bg-accent-soft">{s}</button>)}</div>
       <form className="mt-4 flex gap-2" onSubmit={(e) => { e.preventDefault(); ask(q); }}>
         <label className="sr-only" htmlFor="asst-q">Ask about this website</label>
         <input id="asst-q" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Ask about this website" className="min-h-11 min-w-0 flex-1 rounded-full border-2 border-line-strong bg-surface px-4 text-fg" />
@@ -48,7 +48,7 @@ export function FaqClient() {
   return (
     <div className="grid gap-10 lg:grid-cols-[1.3fr_1fr]">
       <div>
-        <label className="flex min-h-12 items-center gap-3 rounded-full border-2 border-line-strong bg-surface px-4 focus-within:border-focus"><Search size={18} className="text-muted" aria-hidden="true" /><span className="sr-only">Search the FAQ</span><input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search questions" className="w-full bg-transparent text-fg outline-none placeholder:text-muted" /></label>
+        <label className="faq-search flex min-h-12 min-w-0 items-center gap-3 rounded-full border-2 border-line-strong bg-surface px-4 focus-within:border-focus"><Search size={18} className="shrink-0 text-muted" aria-hidden="true" /><span className="sr-only">Search the FAQ</span><input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search questions" className="min-w-0 flex-1 bg-transparent text-fg outline-none placeholder:text-muted" /></label>
         <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="FAQ categories">{CATS.map((c) => <button key={c} type="button" aria-pressed={cat === c} onClick={() => setCat(c)} className={`t-caption min-h-10 rounded-full border-2 px-4 font-semibold ${cat === c ? "border-accent bg-accent text-on-accent" : "border-line-strong text-fg hover:bg-accent-soft"}`}>{c}</button>)}</div>
         <p className="t-caption my-4 text-muted" aria-live="polite">{list.length} question{list.length === 1 ? "" : "s"}</p>
         {list.length ? <Accordion key={`${q}-${cat}`} items={list.map((f) => ({ id: f.id, title: f.q, content: <p>{f.a}</p> }))} defaultOpen={q && list.length ? list[0].id : undefined} /> : <p className="rounded-3xl border border-dashed border-line-strong p-8 text-center text-muted">No questions match. Try different words.</p>}
