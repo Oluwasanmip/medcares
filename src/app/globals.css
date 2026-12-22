@@ -386,6 +386,19 @@ dialog.drawer[open] .drawer-navigation > :nth-child(5) { animation-delay: .16s; 
 .campus-details { margin-top: 1.4rem; }
 .campus-details p { display: flex; align-items: start; gap: .75rem; padding: .7rem 0; border-top: 1px solid var(--border); color: var(--text-muted); }
 .campus-details svg { flex-shrink: 0; color: var(--accent-text); margin-top: .2rem; }
+.enquiry-form { min-width:0; }
+.enquiry-form > *, .enquiry-summary > * { min-width:0; max-width:100%; }
+.enquiry-form :is(input,select,textarea) { box-sizing:border-box; width:100%; min-width:0; max-width:100%; }
+.enquiry-form textarea { min-height:8rem; resize:vertical; overflow-wrap:anywhere; }
+.enquiry-summary p { overflow-wrap:anywhere; word-break:break-word; }
+.enquiry-summary .t-body { max-width:100%; }
+.contact-links a { gap:.8rem; min-width:0; }
+.contact-links a > :first-child { min-width:0; overflow-wrap:anywhere; }
+@media(max-width:420px) {
+ .contact-grid { gap:2rem; }
+ .enquiry-summary { padding:1rem; }
+ .enquiry-form > div:last-child > button { width:100%; justify-content:center; }
+}
 
 .patient-workspace { display: grid; grid-template-columns: 220px 1fr; gap: 2rem; }
 .patient-workspace nav { display: flex; flex-direction: column; gap: .4rem; }

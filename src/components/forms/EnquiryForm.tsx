@@ -44,7 +44,7 @@ export function EnquiryForm({ kind }: { kind: "contact" | "hmo" }) {
 
   if (done) {
     return (
-      <div className="rounded-3xl border border-line bg-surface-raised p-6 shadow-soft sm:p-8" aria-live="polite">
+      <div className="enquiry-summary rounded-3xl border border-line bg-surface-raised p-5 shadow-soft sm:p-8" aria-live="polite">
         <h3 className="t-h2">Enquiry summary</h3>
         <p className="t-body mt-3 text-muted"><strong className="text-fg">Nothing was sent.</strong> This summary is available in your browser only.</p>
         <p className="t-body mt-3 rounded-xl bg-accent-soft p-4"><span className="font-semibold">{v.topic}:</span> {v.message}</p>
@@ -56,7 +56,7 @@ export function EnquiryForm({ kind }: { kind: "contact" | "hmo" }) {
     );
   }
   return (
-    <form id="enquiry-form" onSubmit={submit} noValidate className="grid gap-5 rounded-3xl border border-line bg-surface-raised p-5 shadow-soft sm:grid-cols-2 sm:p-8">
+    <form id="enquiry-form" onSubmit={submit} noValidate className="enquiry-form grid gap-5 rounded-3xl border border-line bg-surface-raised p-4 shadow-soft sm:grid-cols-2 sm:p-8">
       <Field label="Full name" value={v.name} error={errors.name} autoComplete="name" onChange={(e) => setV({ ...v, name: e.target.value })} />
       <Field label="Email or phone number" value={v.contact} error={errors.contact} autoComplete="email" onChange={(e) => setV({ ...v, contact: e.target.value })} />
       <div className="flex flex-col gap-1.5 sm:col-span-2">
@@ -65,7 +65,7 @@ export function EnquiryForm({ kind }: { kind: "contact" | "hmo" }) {
       </div>
       <div className="flex flex-col gap-1.5 sm:col-span-2">
         <label htmlFor={`${kind}-msg`} className="t-label">Message</label>
-        <textarea id={`${kind}-msg`} rows={4} value={v.message} aria-invalid={errors.message ? true : undefined} aria-describedby={`${kind}-msg-h`} onChange={(e) => setV({ ...v, message: e.target.value })}
+        <textarea id={`${kind}-msg`} rows={4} maxLength={500} value={v.message} aria-invalid={errors.message ? true : undefined} aria-describedby={`${kind}-msg-h`} onChange={(e) => setV({ ...v, message: e.target.value })}
           className={`rounded-xl border-2 bg-surface px-4 py-3 text-fg ${errors.message ? "border-danger" : "border-line-strong"}`} />
         <p id={`${kind}-msg-h`} className={`t-caption ${errors.message ? "font-semibold text-danger" : "text-muted"}`}>{errors.message ? `Error: ${errors.message}` : "Please do not include medical or sensitive information."}</p>
       </div>
