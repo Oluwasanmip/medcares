@@ -195,8 +195,10 @@ dialog.modal[open] { display: grid; place-items: start center; padding: 1rem; an
 @media (prefers-reduced-motion: reduce) { .care-hero-actions a:hover { transform: none; } }
 
 @media (max-width: 639px) {
-  header > div:first-child > div:last-child > a { display: none !important; }
-  header > div:first-child { gap: .5rem; }
+  .site-header > div:first-child { gap: .5rem; padding-inline: .75rem; }
+  .site-header .portal-entry { display: none; }
+  .site-header .header-booking { display: inline-flex; min-height: 42px; padding: .55rem .8rem; font-size: .78rem; white-space: nowrap; }
+  .site-header .mobile-menu-trigger { flex: 0 0 42px; }
 }
 
 /* Editorial care sections */

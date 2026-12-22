@@ -83,7 +83,7 @@ export function Header() {
             className="inline-flex size-11 items-center justify-center rounded-full border-2 border-line-strong text-fg transition-colors hover:bg-accent-soft"><Search size={18} aria-hidden="true" /></button>
           <div className="hidden items-center xl:flex"><AppearanceToggle /></div>
           <Link href="/portal" className="portal-entry" aria-label="Patient portal"><PanelsTopLeft size={18}/><span>Patient portal</span></Link>
-          <Button href="/appointment" className="hidden sm:inline-flex" onClick={() => track("hero_cta_click", { location: "header" })}>Book a visit</Button>
+          <Button href="/appointment" className="header-booking" onClick={() => track("hero_cta_click", { location: "header" })}>Book a visit</Button>
           <MobileDrawer />
         </div>
       </div>

@@ -24,7 +24,7 @@ export function MobileDrawer() {
   return (
     <>
       <button type="button" aria-label="Open menu" aria-expanded={open} aria-haspopup="dialog" onClick={() => setOpen(true)}
-        className="inline-flex size-11 items-center justify-center rounded-full border-2 border-line-strong text-fg xl:hidden"><span className="menu-glyph" aria-hidden="true"><i/><i/><i/></span></button>
+        className="mobile-menu-trigger inline-flex size-11 items-center justify-center rounded-full border-2 border-line-strong text-fg xl:hidden"><span className="menu-glyph" aria-hidden="true"><i/><i/><i/></span></button>
       <ModalDialog open={open} onClose={() => setOpen(false)} label="Site menu" variant="drawer">
         <div className="flex h-full flex-col overflow-y-auto bg-bg p-4 text-fg">
           <div className="flex items-center justify-between pb-3">
